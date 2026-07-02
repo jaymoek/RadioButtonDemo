@@ -9,7 +9,6 @@ public class RadioButtonDemo extends JFrame implements ActionListener {
 
     public RadioButtonDemo() {
 
-        // Window title
         setTitle("RadioButtonDemo");
         setSize(650, 350);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -23,7 +22,7 @@ public class RadioButtonDemo extends JFrame implements ActionListener {
         rabbit = new JRadioButton("Rabbit");
         pig = new JRadioButton("Pig");
 
-        // Group radio buttons
+        // Add radio buttons to a group
         ButtonGroup group = new ButtonGroup();
         group.add(bird);
         group.add(cat);
@@ -31,34 +30,34 @@ public class RadioButtonDemo extends JFrame implements ActionListener {
         group.add(rabbit);
         group.add(pig);
 
-        // Add action listeners
+        // Register action listeners
         bird.addActionListener(this);
         cat.addActionListener(this);
         dog.addActionListener(this);
         rabbit.addActionListener(this);
         pig.addActionListener(this);
 
-        // Left panel
+        // Panel for radio buttons
         JPanel leftPanel = new JPanel();
         leftPanel.setLayout(new GridLayout(5, 1, 5, 5));
+
         leftPanel.add(bird);
         leftPanel.add(cat);
         leftPanel.add(dog);
         leftPanel.add(rabbit);
         leftPanel.add(pig);
 
-        // Image label
+        // Label to display images
         imageLabel = new JLabel();
         imageLabel.setHorizontalAlignment(JLabel.CENTER);
 
-        // Add components
         add(leftPanel, BorderLayout.WEST);
         add(imageLabel, BorderLayout.CENTER);
 
         setVisible(true);
     }
 
-    // Display selected image
+    // Display the selected image and message
     public void showImage(String fileName, String petName) {
 
         ImageIcon icon = new ImageIcon("images/" + fileName);
@@ -85,6 +84,8 @@ public class RadioButtonDemo extends JFrame implements ActionListener {
     }
 
     public static void main(String[] args) {
+
         new RadioButtonDemo();
+
     }
 }
